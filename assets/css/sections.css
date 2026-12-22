@@ -1,0 +1,128 @@
+/*
+  Whitehead Vultures section separation.
+  Loaded after assets/css/style.css on every main page.
+  Edit the colours or spacing here to change divider lines site-wide.
+*/
+:root {
+  --section-line: #d7e1ee;
+  --section-line-soft: #e6edf5;
+  --section-blue: #0a4da6;
+  --section-red: #e31b23;
+}
+
+/* Main page blocks */
+main > section,
+main > .sponsor-hero,
+main > .container {
+  position: relative;
+}
+
+main > section + section,
+main > section + .container,
+main > .sponsor-hero + section,
+main > .sponsor-hero + .container,
+main > .container + section {
+  border-top: 1px solid var(--section-line);
+}
+
+/* Short blue-to-red accent centred on each major divider */
+main > section:not(:first-child)::before,
+#latest-result::before,
+#gallery::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  width: 76px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--section-blue), var(--section-red));
+  transform: translateX(-50%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Internal page sections that are divs rather than section elements */
+#fixtures,
+#latest-result,
+#gallery {
+  position: relative;
+  border-top: 1px solid var(--section-line);
+  margin-top: 40px;
+  padding-top: 40px;
+}
+
+.method-section,
+.process-section,
+.faith-section,
+.impact-list-modern {
+  border-top: 1px solid var(--section-line-soft);
+  margin-top: 40px;
+  padding-top: 36px;
+}
+
+/* Card-like blocks get a line and breathing room without changing their padding */
+.schedule-box,
+.schedule-box-modern,
+.join-team-cta,
+.cta-impact,
+.cta-sponsor {
+  border-top: 3px solid var(--section-line);
+  margin-top: 40px;
+}
+
+/* Small line beside section labels */
+.eyebrow,
+.eyebrow-modern {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.eyebrow::before,
+.eyebrow::after,
+.eyebrow-modern::before,
+.eyebrow-modern::after {
+  content: "";
+  width: 28px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--section-blue), var(--section-red));
+  flex: 0 0 auto;
+}
+
+/* Team headings already have a line element; make it match the site dividers */
+.team-section-title .line {
+  height: 3px !important;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--section-blue), var(--section-red)) !important;
+}
+
+/* Mobile menu state used by header-footer.js */
+@media (max-width: 1024px) {
+  .mobile-nav.active,
+  .mobile-nav.open,
+  .mobile-nav.show {
+    display: block;
+  }
+}
+
+@media (max-width: 640px) {
+  #fixtures,
+  #latest-result,
+  #gallery,
+  .method-section,
+  .process-section,
+  .faith-section,
+  .impact-list-modern {
+    margin-top: 30px;
+    padding-top: 30px;
+  }
+
+  .eyebrow::before,
+  .eyebrow::after,
+  .eyebrow-modern::before,
+  .eyebrow-modern::after {
+    width: 18px;
+  }
+}
