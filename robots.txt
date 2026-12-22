@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vulturesacademyofsports.onrender.com/sitemap.xml
